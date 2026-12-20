@@ -4,15 +4,8 @@ CadenceLock is a vanilla HTML, CSS, and JavaScript keystroke-rhythm authenticato
 
 ## Run
 
-Open `index.html` directly, or serve the folder locally:
+Then visit `https://cadencelock-psi.vercel.app/`.
 
-```powershell
-python -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
-
-## How it works
 
 ### Capture
 
@@ -55,15 +48,32 @@ Strict millisecond mode is the default, so `scoreIntervals([200], [300])` return
 
 ## Screenshots
 
-### Enrollment
 
-![CadenceLock enrollment mode](screenshots/cadencelock-enrollment.png)
+## 📸 Project Screenshots
 
-### Verification
+### 1. Main Dashboard
+![Main Dashboard](screenshots/0.png)
 
-![CadenceLock verification mode](screenshots/cadencelock-verification.png)
+### 2. Enrollment Interface
+![Repetition 1](screenshots/1.png)
 
-To capture screenshots in Windows: open the local site, switch to the desired mode, press `Windows+Shift+S`, select the browser area, and save the captured image in `screenshots/`. This browser already generated `cadencelock-enrollment.png` and `cadencelock-verification.png`.
+![Repetition 2](screenshots/2.png)
+
+![Enrollment Complete](screenshots/3.png)
+
+### 3. Verification Interface
+![Verification Interface](screenshots/4.png)
+
+![Normalized](screenshots/5.png)
+
+![Strict ms](screenshots/6.png)
+
+### 4. History
+![History](screenshots/7.png)
+
+### 5. Pasting Disabled
+![Enrollment Interface](screenshots/8.png)
+![Verification Interface](screenshots/9.png)
 
 ## Validation
 
