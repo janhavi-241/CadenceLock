@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CadenceLock biometric-style keystroke rhythm authenticator">
+  <title>CadenceLock — Rhythm Authenticator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CadenceLock home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>CADENCE<span>LOCK</span></span>
+      </a>
+      <div class="profile-status" id="profileStatus" role="status">
+        <span class="status-dot"></span><span id="profileStatusText">No profile</span>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="CadenceLock authenticator">
+      <nav class="mode-tabs" aria-label="Mode">
+        <button class="mode-tab active" id="enrollTab" type="button" aria-controls="enrollPanel" aria-selected="true">01 <span>Enroll</span></button>
+        <button class="mode-tab" id="verifyTab" type="button" aria-controls="verifyPanel" aria-selected="false">02 <span>Verify</span></button>
+      </nav>
+
+      <div class="content-grid">
+        <section class="control-panel" aria-live="polite">
+          <div id="enrollPanel">
+            <p class="eyebrow">RHYTHM ENROLLMENT</p>
+            <h1>Teach your <em>timing.</em></h1>
+            <p class="intro">Type the passphrase three times. CadenceLock learns the rhythm between each keystroke.</p>
+
+            <form id="enrollForm" novalidate>
+              <label for="enrollPhrase">Passphrase</label>
+              <div class="input-wrap">
+                <input id="enrollPhrase" type="text" value="script wars 2026" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <span class="input-icon" aria-hidden="true">⌨</span>
+              </div>
+
+              <div class="progress-row">
+                <span>REPETITIONS</span>
+                <div class="repetition-dots" id="repetitionDots" aria-label="0 of 3 repetitions">
+                  <i></i><i></i><i></i>
+                </div>
+                <strong id="repetitionCount">0 / 3</strong>
+              </div>
+
+              <div class="metric-strip">
+                <div><span>KEYS</span><strong id="enrollKeyCount">0</strong></div>
+                <div><span>CAPTURE</span><strong id="captureState">READY</strong></div>
+              </div>
+
+              <button class="primary-button" id="enrollComplete" type="submit">Complete repetition <span>→</span></button>
+              <button class="text-button" id="resetEnrollment" type="button">Reset enrollment</button>
+            </form>
+          </div>
+
+          <div id="verifyPanel" hidden>
+            <p class="eyebrow">RHYTHM VERIFICATION</p>
+            <h1>Prove your <em>rhythm.</em></h1>
+            <p class="intro">Enter your passphrase at your natural pace to authenticate.</p>
+
+            <form id="verifyForm" novalidate>
+              <label for="verifyPhrase">Passphrase</label>
+              <div class="input-wrap">
+                <input id="verifyPhrase" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <span class="input-icon" aria-hidden="true">⌨</span>
+              </div>
+
+              <div class="slider-label"><label for="tolerance">Match tolerance</label><output id="toleranceValue" for="tolerance">20%</output></div>
+              <input class="slider" id="tolerance" type="range" min="5" max="50" value="20" step="1">
+
+              <div class="scoring-toggle" role="group" aria-label="Rhythm scoring mode">
+                <button type="button" class="scoring-button" id="normalizedMode" aria-pressed="false">Normalized</button>
+                <button type="button" class="scoring-button active" id="strictMode" aria-pressed="true">Strict ms</button>
+              </div>
+
+              <div class="metric-strip">
+                <div><span>INTERVALS</span><strong id="verifyIntervalCount">0</strong></div>
+                <div><span>SCORE</span><strong id="liveScore">—</strong></div>
+              </div>
+
+              <button class="primary-button" id="verifyAttempt" type="submit">Verify rhythm <span>→</span></button>
+            </form>
+          </div>
+
+          <output class="feedback" id="feedback" aria-live="assertive"></output>
+        </section>
+
+        <aside class="cadence-panel" aria-label="Live cadence visualization">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LIVE CADENCE</p><h2>Keystroke intervals</h2></div>
+            <span class="live-pill"><i></i> LIVE</span>
+          </div>
+
+          <div class="cadence-chart" id="cadenceChart">
+            <div class="empty-chart" id="emptyChart">
+              <span class="wave-icon" aria-hidden="true">⌁</span>
+              <p>Waiting for keystrokes</p>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span><i class="expected"></i> Expected</span>
+            <span><i class="actual"></i> Actual</span>
+          </div>
+
+          <section class="history" aria-label="Attempt history">
+            <h3>RECENT ATTEMPTS</h3>
+            <ol id="attemptHistory">
+              <li class="history-empty">No attempts yet</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
